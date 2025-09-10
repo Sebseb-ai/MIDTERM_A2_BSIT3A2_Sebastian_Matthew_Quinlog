@@ -1,0 +1,27 @@
+<h3>Copies</h3>
+@foreach (var copy in Model.BookCopies)
+{
+    <div class="card mb-2 @(copy.IsPulledOut ? "bg-warning" : "")">
+        <div class="card-body">
+            <h6>Copy #@copy.Id - @copy.Condition</h6>
+            <p>Status: @(copy.IsAvailable ? "Available" : "Not Available")</p>
+            
+            @if (copy.IsPulledOut)
+            {
+                <p>Pulled out: @copy.PulloutDate?.ToString("d") - @copy.PulloutReason</p>
+                <form asp-action="RestoreCopy" method="post">
+                    <input type="hidden" name="copyId" value="@copy.Id" />
+                    <button type="submit" class="btn btn-sm btn-success">Restore</button>
+                </form>
+            }
+            else
+            {
+                <form asp-action="PulloutCopy" method="post">
+                    <input type="hidden" name="copyId" value="@copy.Id" />
+                    <input type="text" name="reason" placeholder="Reason" required class="form-control-sm" />
+                    <button type="submit" class="btn btn-sm btn-warning">Pull Out</button>
+                </form>
+            }
+        </div>
+    </div>
+}
